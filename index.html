@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UzEng AI — Shaxsiy Ingliz Tili Repetitori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-primary: #4F46E5;
+      --brand-primary-dark: #3730A3;
+      --brand-primary-light: #EEF2FF;
+      --app-bg: #FFFBF4;
+      --app-surface: #FFFFFF;
+      --surface-subtle: #F6F2E9;
+      --border-subtle: #EAE3D5;
+      --text-primary: #1E2433;
+      --text-secondary: #5D667B;
+      --success: #16A34A;
+      --success-dark: #15803D;
+      --success-light: #E7F9EE;
+      --warning: #F59E0B;
+      --warning-dark: #D97706;
+      --warning-light: #FFF6DC;
+      --error: #E11D48;
+      --error-light: #FFEBEE;
+      --teal: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-light: #E5FAF5;
+      --coral: #FF6B57;
+      --coral-dark: #D94A38;
+      --coral-light: #FFEFEA;
+      --violet: #7C3AED;
+      --violet-dark: #5B21B6;
+      --violet-light: #F3ECFF;
+      --radius-sm: 14px;
+      --radius-md: 22px;
+      --radius-lg: 26px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #F1ECE1;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; margin: 0; }
+    .app-shell {
+      width: 100%; max-width: 440px; min-height: 100dvh;
+      background: var(--app-bg); display: flex; flex-direction: column;
+      position: relative; box-shadow: 0 20px 50px rgba(30, 36, 51, 0.12);
+    }
+    .top-bar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255, 251, 244, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand-pill { display: flex; align-items: center; gap: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 17px; }
+    .brand-logo {
+      width: 34px; height: 34px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand-primary), var(--violet));
+      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px;
+      box-shadow: 0 3px 0 var(--brand-primary-dark);
+    }
+    .stats-row { display: flex; align-items: center; gap: 8px; }
+    .stat-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--border-subtle); background: var(--app-surface); }
+    .stat-chip.xp { color: var(--brand-primary); background: var(--brand-primary-light); border-color: #D8DFFF; }
+    .stat-chip.streak { color: var(--coral-dark); background: var(--coral-light); border-color: #FFD5CE; }
+    .main-content { flex: 1; padding: 16px 16px 96px; overflow-y: auto; }
+    .screen { display: none; animation: fadeIn 0.2s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: var(--app-surface); border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px; }
+    .card-subtle { background: var(--surface-subtle); border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; margin-bottom: 14px; }
+    .btn-tactile {
+      width: 100%; border: none; border-radius: 16px; padding: 14px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 15px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn-primary { background: var(--brand-primary); color: #fff; box-shadow: 0 4px 0 var(--brand-primary-dark); }
+    .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--brand-primary-dark); }
+    .btn-soft { background: var(--surface-subtle); color: var(--text-primary); border: 1.5px solid var(--border-subtle); box-shadow: 0 3px 0 var(--border-subtle); }
+    .btn-soft:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-subtle); }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-indigo { background: var(--brand-primary-light); color: var(--brand-primary-dark); }
+    .badge-teal { background: var(--teal-light); color: var(--teal-dark); }
+    .badge-coral { background: var(--coral-light); color: var(--coral-dark); }
+    .badge-violet { background: var(--violet-light); color: var(--violet-dark); }
+    .badge-warning { background: var(--warning-light); color: var(--warning-dark); }
+    .badge-success { background: var(--success-light); color: var(--success-dark); }
+    .hero-card {
+      background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 100%);
+      color: #fff; border: none; border-radius: var(--radius-lg); padding: 20px; margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
+    }
+    .hero-card h2 { font-size: 20px; margin-bottom: 6px; }
+    .hero-card p { margin: 0 0 14px; font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.45; }
+    .progress-track { width: 100%; height: 10px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress-fill { height: 100%; background: #4ADE80; border-radius: 999px; transition: width 0.3s ease; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mini-card { background: var(--app-surface); border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease; }
+    .mini-card:hover { transform: translateY(-2px); border-color: var(--brand-primary); }
+    .mini-icon { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; font-size: 20px; margin-bottom: 10px; }
+    .mini-card h3 { font-size: 14px; margin-bottom: 4px; }
+    .mini-card p { margin: 0; font-size: 12px; color: var(--text-secondary); line-height: 1.35; }
+    .teacher-header-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+    .avatar-wrap { display: flex; align-items: center; gap: 10px; }
+    .avatar-circle { width: 48px; height: 48px; border-radius: 18px; background: linear-gradient(135deg, var(--brand-primary-light), var(--violet-light)); border: 2px solid var(--brand-primary); display: grid; place-items: center; font-size: 24px; }
+    .avatar-circle.thinking { animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    .timer-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 14px; background: var(--surface-subtle); border: 1px solid var(--border-subtle); font-weight: 700; font-size: 13px; cursor: pointer; }
+    .stage-bar { display: flex; gap: 5px; margin-bottom: 12px; }
+    .stage-seg { flex: 1; height: 6px; border-radius: 999px; background: var(--border-subtle); }
+    .stage-seg.done { background: var(--success); }
+    .stage-seg.current { background: var(--brand-primary); }
+    .chat-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; min-height: 240px; }
+    .msg { max-width: 88%; padding: 12px 14px; border-radius: 18px; font-size: 14px; line-height: 1.48; }
+    .msg.tutor { align-self: flex-start; background: var(--app-surface); border: 1.5px solid var(--border-subtle); border-bottom-left-radius: 6px; }
+    .msg.user { align-self: flex-end; background: var(--brand-primary); color: #fff; border-bottom-right-radius: 6px; }
+    .en-box { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--brand-primary-light); color: var(--brand-primary-dark); font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+    .speak-btn { border: 1px solid #D8DFFF; background: #fff; color: var(--brand-primary); border-radius: 10px; padding: 5px 9px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .chat-composer { display: flex; gap: 8px; align-items: center; background: var(--app-surface); border: 1.5px solid var(--border-subtle); border-radius: 18px; padding: 6px 8px; }
+    .chat-composer input { flex: 1; border: none; outline: none; background: transparent; font-family: inherit; font-size: 14px; color: var(--text-primary); padding: 6px 4px; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 12px; border: none; display: grid; place-items: center; cursor: pointer; font-size: 16px; }
+    .icon-btn.send { background: var(--brand-primary); color: #fff; }
+    .icon-btn.mic { background: var(--surface-subtle); color: var(--text-primary); }
+    .icon-btn.mic.listening { background: var(--error-light); color: var(--error); }
+    .seg-toggle { display: flex; background: var(--surface-subtle); padding: 4px; border-radius: 14px; border: 1px solid var(--border-subtle); margin-bottom: 12px; }
+    .seg-toggle button { flex: 1; border: none; background: transparent; padding: 8px; border-radius: 10px; font-weight: 700; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+    .seg-toggle button.active { background: var(--app-surface); color: var(--brand-primary); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .token-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .token-chip { padding: 9px 13px; border-radius: 12px; background: var(--surface-subtle); border: 1.5px solid var(--border-subtle); font-weight: 600; font-size: 14px; cursor: pointer; }
+    .token-chip.selected { background: var(--brand-primary-light); border-color: var(--brand-primary); color: var(--brand-primary-dark); }
+    .option-btn { width: 100%; text-align: left; padding: 12px 14px; border-radius: 14px; background: var(--app-surface); border: 1.5px solid var(--border-subtle); font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text-primary); cursor: pointer; margin-bottom: 8px; }
+    .option-btn:hover { border-color: var(--brand-primary); }
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+    .text-input, .select-input { width: 100%; padding: 11px 13px; border-radius: 14px; border: 1.5px solid var(--border-subtle); background: var(--app-bg); font-family: inherit; font-size: 14px; color: var(--text-primary); margin-bottom: 12px; outline: none; }
+    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 440px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border-subtle); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px 10px; z-index: 30; }
+    .nav-item { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--text-secondary); cursor: pointer; padding: 4px 0; }
+    .nav-item.active { color: var(--brand-primary); font-weight: 700; }
+    .nav-icon { font-size: 19px; line-height: 1; }
+    .skill-row { margin-bottom: 12px; }
+    .skill-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .skill-bar { height: 8px; border-radius: 999px; background: var(--surface-subtle); overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-pill"><div class="brand-logo">U</div><span>UzEng AI</span></div>
+      <div class="stats-row">
+        <span class="stat-chip streak" id="hdr-streak">🔥 1 kun</span>
+        <span class="stat-chip xp" id="hdr-xp">⚡ 120 XP</span>
+      </div>
+    </header>
+    <main class="main-content">
+      <section id="screen-home" class="screen active">
+        <div class="hero-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="home-level-badge">Daraja: A1</span>
+            <span style="font-size:12px;font-weight:600;" id="home-goal-text">0 / 15 daqiqa</span>
+          </div>
+          <h2 id="home-greeting">Salom, O‘quvchi!</h2>
+          <p>Bugungi shaxsiy AI-Repetitor darsingiz va 4 ta interaktiv o‘yin tayyor. Keling, 1 qadamdan boshlaymiz.</p>
+          <div class="progress-track"><div class="progress-fill" id="home-goal-bar" style="width: 20%;"></div></div>
+          <button class="btn-tactile" style="background:#fff;color:var(--brand-primary);box-shadow:0 4px 0 #D8DFFF;" onclick="goToTab('teacher')">🎓 Kunlik darsni boshlash</button>
+        </div>
+        <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <span class="badge badge-teal" style="margin-bottom:6px;">Takrorlash navbati</span>
+            <h3 style="font-size:15px;">Bugun 6 ta so‘zni mustahkamlang</h3>
+            <p style="margin:4px 0 0;font-size:12px;color:var(--text-secondary);">water, coffee, friend, morning, book, speak</p>
+          </div>
+          <button class="btn-tactile btn-soft" style="width:auto;padding:10px 14px;font-size:13px;" onclick="launchGame('speed_rush')">Mashq →</button>
+        </div>
+        <h3 style="font-size:16px;margin:16px 0 10px;">Tezkor o‘yinlar</h3>
+        <div class="grid-2">
+          <div class="mini-card" onclick="launchGame('bug_hunter')"><div class="mini-icon" style="background:var(--coral-light);color:var(--coral-dark);">🐞</div><h3>Xato ovchisi</h3><p>Gapdagi yashirin xatoni toping</p></div>
+          <div class="mini-card" onclick="launchGame('speed_rush')"><div class="mini-icon" style="background:var(--warning-light);color:var(--warning-dark);">⚡</div><h3>Tezkor tarjima</h3><p>Vaqtga qarshi so‘z toping</p></div>
+          <div class="mini-card" onclick="launchGame('sentence_builder')"><div class="mini-icon" style="background:var(--brand-primary-light);color:var(--brand-primary-dark);">🧩</div><h3>Gap qurish</h3><p>So‘zlardan to‘g‘ri gap tuzing</p></div>
+          <div class="mini-card" onclick="launchGame('word_match')"><div class="mini-icon" style="background:var(--teal-light);color:var(--teal-dark);">🔗</div><h3>Juftini top</h3><p>Inglizcha va o‘zbekcha juftlar</p></div>
+        </div>
+      </section>
+
+      <section id="screen-teacher" class="screen">
+        <div class="card teacher-header-card">
+          <div class="avatar-wrap">
+            <div class="avatar-circle" id="tutor-avatar">🤖</div>
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;"><strong style="font-size:14px;">UzEng AI Ustoz</strong><span class="badge badge-indigo" id="tutor-emotion-badge">calm</span></div>
+              <div style="font-size:12px;color:var(--text-secondary);" id="stage-label">1/6 • Salomlashish</div>
+            </div>
+          </div>
+          <button class="timer-pill" id="timer-btn" onclick="toggleTimer()">⏱ <span id="timer-display">15:00</span></button>
+        </div>
+        <div class="stage-bar" id="stage-bar"></div>
+        <div class="seg-toggle">
+          <button id="persona-friendly" class="active" onclick="setPersona('FRIENDLY')">😊 Do‘stona</button>
+          <button id="persona-strict" onclick="setPersona('STRICT_TEACHER')">🎓 Ustoz (Talabchan)</button>
+        </div>
+        <div class="chat-list" id="chat-list"></div>
+        <div class="chat-composer">
+          <button class="icon-btn mic" id="mic-btn" title="Ovozli kiritish" onclick="toggleMic()">🎤</button>
+          <input type="text" id="chat-input" placeholder="O‘zbek yoki ingliz tilida yozing..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="icon-btn send" title="Yuborish" onclick="sendChat()">➤</button>
+        </div>
+      </section>
+
+      <section id="screen-games" class="screen">
+        <div id="games-menu">
+          <div class="card-subtle">
+            <span class="badge badge-violet" style="margin-bottom:6px;">Adaptiv O‘yinlar</span>
+            <h2 style="font-size:18px;margin-bottom:4px;">O‘ynab o‘rganing</h2>
+            <p style="margin:0;font-size:13px;color:var(--text-secondary);">Har bir to‘g‘ri javob XP, streak va ko‘nikma foizini oshiradi.</p>
+          </div>
+          <div class="card" style="cursor:pointer;" onclick="launchGame('bug_hunter')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><h3 style="font-size:16px;">🐞 Xato ovchisi (Bug Hunter)</h3><p style="margin:4px 0 0;font-size:13px;color:var(--text-secondary);">Gap ichidagi xato so‘zni bosib, to‘g‘risini tanlang.</p></div><span class="badge badge-coral">+15 XP</span></div></div>
+          <div class="card" style="cursor:pointer;" onclick="launchGame('speed_rush')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><h3 style="font-size:16px;">⚡ Tezkor tarjima (Speed Rush)</h3><p style="margin:4px 0 0;font-size:13px;color:var(--text-secondary);">Inglizcha so‘zning to‘g‘ri o‘zbekcha ma’nosini toping.</p></div><span class="badge badge-warning">+10 XP</span></div></div>
+          <div class="card" style="cursor:pointer;" onclick="launchGame('sentence_builder')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><h3 style="font-size:16px;">🧩 Gap qurish (Sentence Builder)</h3><p style="margin:4px 0 0;font-size:13px;color:var(--text-secondary);">So‘zlarni to‘g‘ri SVO tartibida terib chiqing.</p></div><span class="badge badge-indigo">+20 XP</span></div></div>
+          <div class="card" style="cursor:pointer;" onclick="launchGame('word_match')"><div style="display:flex;justify-content:space-between;align-items:center;"><div><h3 style="font-size:16px;">🔗 Juftini top (Word Match)</h3><p style="margin:4px 0 0;font-size:13px;color:var(--text-secondary);">Inglizcha so‘z va uning tarjimasini juftlang.</p></div><span class="badge badge-teal">+15 XP</span></div></div>
+        </div>
+        <div id="game-stage" style="display:none;">
+          <button class="btn-tactile btn-soft" style="width:auto;padding:8px 14px;font-size:13px;margin-bottom:12px;" onclick="exitGame()">← O‘yinlarga qaytish</button>
+          <div class="card" id="game-arena"></div>
+        </div>
+      </section>
+
+      <section id="screen-progress" class="screen">
+        <div class="card">
+          <span class="badge badge-success" style="margin-bottom:6px;">Jonli Statistika</span>
+          <h2 style="font-size:18px;margin-bottom:12px;">Sizning natijalaringiz</h2>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="card-subtle" style="margin:0;"><div style="font-size:12px;color:var(--text-secondary);">Jami XP</div><div style="font-size:22px;font-weight:800;color:var(--brand-primary);" id="prog-xp">120</div></div>
+            <div class="card-subtle" style="margin:0;"><div style="font-size:12px;color:var(--text-secondary);">O‘yinlar yutug‘i</div><div style="font-size:22px;font-weight:800;color:var(--success);" id="prog-wins">0 ta</div></div>
+          </div>
+          <div class="skill-row"><div class="skill-head"><span>Vocabulary (Lug‘at)</span><span id="sk-vocab-val">45%</span></div><div class="skill-bar"><div class="skill-fill" id="sk-vocab-bar" style="width:45%;background:var(--brand-primary);"></div></div></div>
+          <div class="skill-row"><div class="skill-head"><span>Grammar (Grammatika)</span><span id="sk-gram-val">38%</span></div><div class="skill-bar"><div class="skill-fill" id="sk-gram-bar" style="width:38%;background:var(--teal);"></div></div></div>
+          <div class="skill-row"><div class="skill-head"><span>Speaking (Gapirish)</span><span id="sk-speak-val">30%</span></div><div class="skill-bar"><div class="skill-fill" id="sk-speak-bar" style="width:30%;background:var(--coral);"></div></div></div>
+        </div>
+        <div class="card"><h3 style="font-size:15px;margin-bottom:8px;">So‘nggi xatolar va xotira qaydlari</h3><div id="error-log-list" style="font-size:13px;color:var(--text-secondary);">Hozircha xato qayd etilmadi.</div></div>
+      </section>
+
+      <section id="screen-profile" class="screen">
+        <div class="card">
+          <h2 style="font-size:18px;margin-bottom:12px;">O‘quvchi profili va AI sozlamalari</h2>
+          <label class="field-label" for="prof-name">Ismingiz</label>
+          <input class="text-input" id="prof-name" type="text" placeholder="Masalan: Asadbek" />
+          <label class="field-label" for="prof-level">Ingliz tili darajangiz (CEFR)</label>
+          <select class="select-input" id="prof-level"><option value="A1">A1 — Boshlang‘ich</option><option value="A2">A2 — Elementar</option><option value="B1">B1 — O‘rta</option></select>
+          <label class="field-label" for="prof-apikey">Gemini API Key (ixtiyoriy — jonli AI uchun)</label>
+          <input class="text-input" id="prof-apikey" type="password" placeholder="AIza... (bo‘sh qoldirilsa demo ustoz ishlaydi)" />
+          <button class="btn-tactile btn-primary" onclick="saveProfile()">💾 Sozlamalarni saqlash</button>
+          <div id="prof-saved-msg" style="display:none;margin-top:10px;font-size:13px;color:var(--success);font-weight:600;text-align:center;">Saqlandi!</div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home" onclick="goToTab('home')"><span class="nav-icon">🏠</span><span>Bosh sahifa</span></button>
+      <button class="nav-item" data-tab="teacher" onclick="goToTab('teacher')"><span class="nav-icon">🎓</span><span>Ustoz</span></button>
+      <button class="nav-item" data-tab="games" onclick="goToTab('games')"><span class="nav-icon">🎮</span><span>O‘yinlar</span></button>
+      <button class="nav-item" data-tab="progress" onclick="goToTab('progress')"><span class="nav-icon">📊</span><span>Natija</span></button>
+      <button class="nav-item" data-tab="profile" onclick="goToTab('profile')"><span class="nav-icon">⚙️</span><span>Profil</span></button>
+    </nav>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'uzeng_ai_web_v1';
+    const STAGES = [
+      { step: 1, title: 'Salomlashish', goal: 'Bugungi qisqa reja va kayfiyatni bilish' },
+      { step: 2, title: 'Takrorlash', goal: 'Oldingi so‘zlarni eslash' },
+      { step: 3, title: 'Yangi bilim', goal: 'Bitta yangi tushuncha yoki qoidani misol bilan o‘rgatish' },
+      { step: 4, title: 'Faol mashq', goal: 'O‘quvchiga amaliy gap tuzish berish' },
+      { step: 5, title: 'Mini tekshiruv', goal: 'Mustaqil ishlatishni tekshirish' },
+      { step: 6, title: 'Xulosa', goal: 'Dars yakuni va keyingi qadam' }
+    ];
+    const MASTER_SYSTEM_PROMPT = `SENING ROLING: Sen UzEng AI — o'zbek tilida so'zlashuvchi o'quvchilar uchun professional ingliz tili AI-Repetitorisan. FAQAT O'zbek (Lotin) va English ishlat. O'zbek o'quvchilariga xos xatolar: "to be", artikllar (a/an/the), he/she/it, gap tartibi (SVO). Bir xabarda FAQAT BITTA savol ber. Javobni faqat JSON formatda qaytar: {"emotion":"happy|calm|encouraging|thinking|serious|proud","message":"O'zbekcha tushuntirish","english_prompt":"Sof inglizcha gap","is_correct":true|false|null,"next_stage":true|false,"error_note":""}`;
+    const defaultState = {
+      name: 'Asadbek', level: 'A1', apiKey: '', xp: 120, streak: 1, wins: 0, studiedMinutes: 3,
+      persona: 'FRIENDLY', stage: 1, remainingSeconds: 900,
+      skills: { vocab: 45, grammar: 38, speaking: 30 }, errors: [],
+      messages: [{ isTutor: true, emotion: 'happy', text: "Assalomu alaykum! Bugungi 15 daqiqalik ingliz tili darsimizga xush kelibsiz. Keling, oddiy tanishuvdan boshlaymiz — o'zingizni ingliz tilida qisqacha tanishtirib ko'ring!", english: "Hello! What is your name?" }]
+    };
+    let state = loadState(), timerId = null, isTimerRunning = false, isListening = false, recognition = null;
+    function loadState() { try { const r = localStorage.getItem(STORAGE_KEY); return r ? { ...structuredClone(defaultState), ...JSON.parse(r) } : structuredClone(defaultState); } catch { return structuredClone(defaultState); } }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); renderAll(); }
+    const DISALLOWED_SCRIPT = /[\u0400-\u04FF\u0500-\u052F\u0600-\u06FF\u0750-\u077F\u0900-\u097F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF\u0370-\u03FF]/;
+    const TURKISH_ONLY = /[ğĞşŞıİçÇöÖüÜ]/;
+    const FOREIGN_MARKERS = ['privet', 'spasibo', 'kak dela', 'merhaba', 'nasilsin', 'tesekkur', 'bonjour', 'merci', 'hola', 'gracias', 'danke'];
+    function isAllowedText(t) { if (!t || !t.trim()) return true; if (DISALLOWED_SCRIPT.test(t) || TURKISH_ONLY.test(t)) return false; const l = t.toLowerCase(); return !FOREIGN_MARKERS.some(m => new RegExp('\\b' + m + '\\b').test(l)); }
+    function goToTab(tab) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      document.getElementById('screen-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'teacher') scrollChatBottom();
+    }
+    function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function renderAll() {
+      document.getElementById('hdr-xp').textContent = `⚡ ${state.xp} XP`;
+      document.getElementById('hdr-streak').textContent = `🔥 ${state.streak} kun`;
+      document.getElementById('home-greeting').textContent = `Salom, ${state.name || 'O‘quvchi'}!`;
+      document.getElementById('home-level-badge').textContent = `Daraja: ${state.level}`;
+      document.getElementById('home-goal-text').textContent = `${state.studiedMinutes} / 15 daqiqa`;
+      document.getElementById('home-goal-bar').style.width = `${Math.min(100, Math.round((state.studiedMinutes / 15) * 100))}%`;
+      const cur = STAGES[state.stage - 1] || STAGES[0];
+      document.getElementById('stage-label').textContent = `${state.stage}/6 • ${cur.title}`;
+      document.getElementById('stage-bar').innerHTML = STAGES.map(s => `<div class="stage-seg ${s.step < state.stage ? 'done' : s.step === state.stage ? 'current' : ''}"></div>`).join('');
+      document.getElementById('persona-friendly').classList.toggle('active', state.persona === 'FRIENDLY');
+      document.getElementById('persona-strict').classList.toggle('active', state.persona === 'STRICT_TEACHER');
+      updateTimerDisplay();
+      renderChat();
+      document.getElementById('prog-xp').textContent = state.xp;
+      document.getElementById('prog-wins').textContent = `${state.wins} ta`;
+      document.getElementById('sk-vocab-val').textContent = `${state.skills.vocab}%`;
+      document.getElementById('sk-vocab-bar').style.width = `${state.skills.vocab}%`;
+      document.getElementById('sk-gram-val').textContent = `${state.skills.grammar}%`;
+      document.getElementById('sk-gram-bar').style.width = `${state.skills.grammar}%`;
+      document.getElementById('sk-speak-val').textContent = `${state.skills.speaking}%`;
+      document.getElementById('sk-speak-bar').style.width = `${state.skills.speaking}%`;
+      const errEl = document.getElementById('error-log-list');
+      errEl.innerHTML = state.errors.length === 0 ? "Hozircha xato qayd etilmadi." : state.errors.slice(-5).reverse().map(e => `<div style="padding:8px 0;border-bottom:1px solid var(--border-subtle);">• ${escapeHtml(e)}</div>`).join('');
+      document.getElementById('prof-name').value = state.name || '';
+      document.getElementById('prof-level').value = state.level || 'A1';
+      document.getElementById('prof-apikey').value = state.apiKey || '';
+    }
+    function renderChat() {
+      document.getElementById('chat-list').innerHTML = state.messages.map((m, idx) => !m.isTutor
+        ? `<div class="msg user">${escapeHtml(m.text)}</div>`
+        : `<div class="msg tutor">${escapeHtml(m.text)}${m.english ? `<div class="en-box"><span>${escapeHtml(m.english)}</span><button class="speak-btn" onclick="speakEnglishByIndex(${idx})">🔊 Tinglash</button></div>` : ''}</div>`
+      ).join('');
+    }
+    function scrollChatBottom() { setTimeout(() => { const m = document.querySelector('.main-content'); m.scrollTop = m.scrollHeight; }, 50); }
+    function updateTimerDisplay() {
+      const m = String(Math.floor(state.remainingSeconds / 60)).padStart(2, '0');
+      const s = String(state.remainingSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+    function toggleTimer() {
+      if (isTimerRunning) { clearInterval(timerId); isTimerRunning = false; }
+      else {
+        isTimerRunning = true;
+        timerId = setInterval(() => {
+          if (state.remainingSeconds > 0) { state.remainingSeconds--; if (state.remainingSeconds % 60 === 0) state.studiedMinutes++; updateTimerDisplay(); }
+          else { clearInterval(timerId); isTimerRunning = false; saveState(); }
+        }, 1000);
+      }
+    }
+    function setPersona(p) { state.persona = p; saveState(); }
+    function speakEnglishByIndex(idx) { const m = state.messages[idx]; if (m && m.english) speakEnglish(m.english); }
+    function speakEnglish(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.95; window.speechSynthesis.speak(u);
+    }
+    function toggleMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { alert("Brauzeringizda ovozli kiritish qo'llab-quvvatlanmaydi."); return; }
+      if (isListening && recognition) { recognition.stop(); return; }
+      recognition = new SR(); recognition.lang = 'en-US'; isListening = true;
+      document.getElementById('mic-btn').classList.add('listening');
+      recognition.onresult = (e) => { document.getElementById('chat-input').value = e.results[0][0].transcript; sendChat(); };
+      recognition.onend = () => { isListening = false; document.getElementById('mic-btn').classList.remove('listening'); };
+      recognition.start();
+    }
+    async function sendChat() {
+      const el = document.getElementById('chat-input'), userText = el.value.trim();
+      if (!userText) return; el.value = '';
+      state.messages.push({ isTutor: false, text: userText }); saveState(); scrollChatBottom();
+      if (!isAllowedText(userText)) {
+        state.messages.push({ isTutor: true, emotion: 'encouraging', text: "Men faqat o‘zbek va ingliz tillarida yordam bera olaman.", english: "Let's practice in Uzbek or English!" });
+        saveState(); scrollChatBottom(); return;
+      }
+      const av = document.getElementById('tutor-avatar'); av.classList.add('thinking');
+      document.getElementById('tutor-emotion-badge').textContent = 'thinking...';
+      const reply = await getTutorReply(userText);
+      av.classList.remove('thinking');
+      document.getElementById('tutor-emotion-badge').textContent = reply.emotion || 'calm';
+      if (reply.is_correct === true) { state.xp += 15; state.skills.grammar = Math.min(100, state.skills.grammar + 2); state.skills.speaking = Math.min(100, state.skills.speaking + 2); }
+      else if (reply.is_correct === false && reply.error_note) state.errors.push(reply.error_note);
+      if (reply.next_stage && state.stage < 6) state.stage++;
+      state.messages.push({ isTutor: true, emotion: reply.emotion || 'calm', text: reply.message, english: reply.english_prompt || '' });
+      saveState(); scrollChatBottom();
+    }
+    async function getTutorReply(userText) {
+      if (state.apiKey && state.apiKey.trim().length > 10) {
+        try {
+          const cur = STAGES[state.stage - 1] || STAGES[0];
+          const tone = state.persona === 'STRICT_TEACHER' ? "Ohang: Talabchan ustoz." : "Ohang: Do'stona ustoz.";
+          const fullPrompt = `${MASTER_SYSTEM_PROMPT}\n${tone}\nDaraja: ${state.level}\nBosqich: ${state.stage}/6 (${cur.title})\nO'quvchi: "${userText}"`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey.trim())}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: fullPrompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+          });
+          const data = await res.json();
+          const parsed = JSON.parse((data?.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```json|```/g, '').trim());
+          if (parsed && parsed.message && isAllowedText(parsed.message)) return parsed;
+        } catch (e) { console.warn(e); }
+      }
+      const lower = userText.toLowerCase();
+      if (lower.includes('i student')) return { emotion: 'encouraging', message: "Yaxshi harakat! Lekin 'to be' fe'lini (am) va 'a' artiklini qo'shing: 'I am a student'. Endi to'g'rilab yozib ko'ring!", english_prompt: "I am a student.", is_correct: false, next_stage: false, error_note: "'I student' -> 'I am a student'" };
+      if (lower.includes('hello') || lower.includes('hi') || lower.includes('my name') || lower.includes('i am')) {
+        return { emotion: 'proud', message: state.persona === 'STRICT_TEACHER' ? "To'g'ri, tuzilishi joyida. Endi 'Men har kuni suv ichaman' gapini ingliz tilida tuzing." : "Ajoyib! Juda chiroyli tanishdingiz! Endi 'Men suv xohlayman' gapini inglizcha yozing.", english_prompt: "I want a glass of water.", is_correct: true, next_stage: true, error_note: "" };
+      }
+      return { emotion: 'encouraging', message: "Yaxshi urinish! Keling, 'Men kitob o'qiyapman' gapini ingliz tilida yozib ko'ring.", english_prompt: "I am reading a book.", is_correct: null, next_stage: false, error_note: "" };
+    }
+    const BUG_HUNTER_DATA = [
+      { prompt: "Gapdagi xatoni toping:", tokens: ["I", "is", "learning", "English", "today."], bugIdx: 1, options: ["am", "are", "be"], correct: "am", exp: "'I' bilan har doim 'am' ishlatiladi." },
+      { prompt: "Gapdagi xatoni toping:", tokens: ["She", "have", "two", "good", "books."], bugIdx: 1, options: ["has", "having", "are"], correct: "has", exp: "Birlikdagi 'She' bilan 'has' ishlatiladi." }
+    ];
+    const SPEED_RUSH_DATA = [
+      { word: "Water", options: ["Suv", "Non", "Kitob", "Qalam"], correct: "Suv" },
+      { word: "Morning", options: ["Kech", "Ertalab", "Tun", "Tushlik"], correct: "Ertalab" },
+      { word: "Friend", options: ["Do'st", "Ustoz", "Maktab", "Uy"], correct: "Do'st" }
+    ];
+    const SENTENCE_DATA = [
+      { uz: "Men ingliz tilini o‘rganyapman.", words: ["I", "am", "learning", "English"], answer: "I am learning English" },
+      { uz: "U har kuni kitob o‘qiydi.", words: ["She", "reads", "a", "book", "every day"], answer: "She reads a book every day" }
+    ];
+    const MATCH_DATA = [{ en: "Apple", uz: "Olma" }, { en: "Teacher", uz: "Ustoz" }, { en: "House", uz: "Uy" }, { en: "Time", uz: "Vaqt" }];
+    let activeGame = null, gameIndex = 0, selectedBugIdx = -1, builtWords = [], matchSelectedEn = null, matchedCount = 0;
+    function launchGame(type) {
+      goToTab('games'); activeGame = type; gameIndex = 0; selectedBugIdx = -1; builtWords = []; matchSelectedEn = null; matchedCount = 0;
+      document.getElementById('games-menu').style.display = 'none';
+      document.getElementById('game-stage').style.display = 'block';
+      renderGameRound();
+    }
+    function exitGame() { document.getElementById('games-menu').style.display = 'block'; document.getElementById('game-stage').style.display = 'none'; }
+    function renderGameRound() {
+      const arena = document.getElementById('game-arena');
+      if (activeGame === 'bug_hunter') {
+        const item = BUG_HUNTER_DATA[gameIndex % BUG_HUNTER_DATA.length];
+        arena.innerHTML = `<span class="badge badge-coral">Xato ovchisi • ${gameIndex + 1}/${BUG_HUNTER_DATA.length}</span><h3 style="margin:10px 0 4px;">${item.prompt}</h3><div class="token-row">${item.tokens.map((t, i) => `<button class="token-chip ${selectedBugIdx === i ? 'selected' : ''}" onclick="selectBugToken(${i})">${t}</button>`).join('')}</div><div style="display:${selectedBugIdx === item.bugIdx ? 'block' : 'none'};">${item.options.map(opt => `<button class="option-btn" onclick="checkBugFix('${opt}')">${opt}</button>`).join('')}</div><div id="game-feedback" style="margin-top:10px;font-size:13px;font-weight:600;"></div>`;
+      } else if (activeGame === 'speed_rush') {
+        const item = SPEED_RUSH_DATA[gameIndex % SPEED_RUSH_DATA.length];
+        arena.innerHTML = `<span class="badge badge-warning">Tezkor tarjima</span><h2 style="margin:14px 0 12px;font-size:24px;color:var(--brand-primary);">${item.word}</h2>${item.options.map(opt => `<button class="option-btn" onclick="checkSpeed('${opt}')">${opt}</button>`).join('')}<div id="game-feedback" style="margin-top:10px;font-size:13px;font-weight:600;"></div>`;
+      } else if (activeGame === 'sentence_builder') {
+        const item = SENTENCE_DATA[gameIndex % SENTENCE_DATA.length], shuffled = [...item.words].sort();
+        arena.innerHTML = `<span class="badge badge-indigo">Gap qurish</span><h3 style="margin:10px 0;">${item.uz}</h3><div class="card-subtle" style="min-height:48px;font-weight:700;color:var(--brand-primary-dark);">${builtWords.join(' ') || 'So‘zlarni bosing...'}</div><div class="token-row">${shuffled.map(w => `<button class="token-chip" onclick="addBuildWord('${w}')">${w}</button>`).join('')}</div><div style="display:flex;gap:8px;"><button class="btn-tactile btn-soft" onclick="builtWords=[];renderGameRound()">Tozalash</button><button class="btn-tactile btn-primary" onclick="checkSentence()">Tekshirish</button></div><div id="game-feedback" style="margin-top:10px;font-size:13px;font-weight:600;"></div>`;
+      } else if (activeGame === 'word_match') {
+        const uzShuffled = [...MATCH_DATA].reverse();
+        arena.innerHTML = `<span class="badge badge-teal">Juftini top</span><div class="grid-2" style="margin-top:12px;"><div>${MATCH_DATA.map(m => `<button class="option-btn" id="en-${m.en}" onclick="pickMatchEn('${m.en}')">${m.en}</button>`).join('')}</div><div>${uzShuffled.map(m => `<button class="option-btn" id="uz-${m.en}" onclick="pickMatchUz('${m.en}')">${m.uz}</button>`).join('')}</div></div><div id="game-feedback" style="margin-top:10px;font-size:13px;font-weight:600;"></div>`;
+      }
+    }
+    function selectBugToken(i) { const item = BUG_HUNTER_DATA[gameIndex % BUG_HUNTER_DATA.length]; selectedBugIdx = i; renderGameRound(); if (i !== item.bugIdx) document.getElementById('game-feedback').innerHTML = `<span style="color:var(--error);">Bu so‘z to‘g‘ri! Boshqasini tanlang.</span>`; }
+    function checkBugFix(opt) {
+      const item = BUG_HUNTER_DATA[gameIndex % BUG_HUNTER_DATA.length], fb = document.getElementById('game-feedback');
+      if (opt === item.correct) { state.xp += 15; state.wins++; state.skills.grammar = Math.min(100, state.skills.grammar + 3); saveState(); fb.innerHTML = `<span style="color:var(--success);">✅ ${item.exp} (+15 XP)</span>`; setTimeout(() => { gameIndex++; selectedBugIdx = -1; renderGameRound(); }, 1000); }
+      else fb.innerHTML = `<span style="color:var(--error);">❌ Qayta urinib ko‘ring.</span>`;
+    }
+    function checkSpeed(opt) {
+      const item = SPEED_RUSH_DATA[gameIndex % SPEED_RUSH_DATA.length], fb = document.getElementById('game-feedback');
+      if (opt === item.correct) { state.xp += 10; state.wins++; state.skills.vocab = Math.min(100, state.skills.vocab + 3); saveState(); fb.innerHTML = `<span style="color:var(--success);">✅ To‘g‘ri! (+10 XP)</span>`; setTimeout(() => { gameIndex++; renderGameRound(); }, 800); }
+      else fb.innerHTML = `<span style="color:var(--error);">❌ Xato, yana urinib ko‘ring.</span>`;
+    }
+    function addBuildWord(w) { builtWords.push(w); renderGameRound(); }
+    function checkSentence() {
+      const item = SENTENCE_DATA[gameIndex % SENTENCE_DATA.length], fb = document.getElementById('game-feedback');
+      if (builtWords.join(' ') === item.answer) { state.xp += 20; state.wins++; state.skills.grammar = Math.min(100, state.skills.grammar + 4); saveState(); fb.innerHTML = `<span style="color:var(--success);">✅ Mukammal gap! (+20 XP)</span>`; speakEnglish(item.answer); setTimeout(() => { gameIndex++; builtWords = []; renderGameRound(); }, 1100); }
+      else fb.innerHTML = `<span style="color:var(--error);">❌ Tartibni tekshiring.</span>`;
+    }
+    function pickMatchEn(k) { matchSelectedEn = k; document.getElementById('game-feedback').textContent = `Tanlandi: ${k}. Endi tarjimasini bosing.`; }
+    function pickMatchUz(k) {
+      if (!matchSelectedEn) return; const fb = document.getElementById('game-feedback');
+      if (matchSelectedEn === k) {
+        document.getElementById('en-' + k).disabled = true; document.getElementById('uz-' + k).disabled = true;
+        document.getElementById('en-' + k).style.background = 'var(--success-light)'; document.getElementById('uz-' + k).style.background = 'var(--success-light)';
+        matchedCount++; matchSelectedEn = null;
+        if (matchedCount === MATCH_DATA.length) { state.xp += 15; state.wins++; state.skills.vocab = Math.min(100, state.skills.vocab + 4); saveState(); fb.innerHTML = `<span style="color:var(--success);">🎉 Barcha juftliklar topildi! (+15 XP)</span>`; }
+        else fb.innerHTML = `<span style="color:var(--success);">✅ To‘g‘ri juft!</span>`;
+      } else fb.innerHTML = `<span style="color:var(--error);">❌ Mos kelmadi.</span>`;
+    }
+    function saveProfile() {
+      state.name = document.getElementById('prof-name').value.trim() || 'O‘quvchi';
+      state.level = document.getElementById('prof-level').value;
+      state.apiKey = document.getElementById('prof-apikey').value.trim();
+      saveState();
+      const msg = document.getElementById('prof-saved-msg'); msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 2000);
+    }
+    renderAll();
+  </script>
+</body>
+</html>
